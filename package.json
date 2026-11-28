@@ -1,0 +1,190 @@
+{
+  "name": "zovo-jstat-gc-viewer",
+  "displayName": "JVM jstat GC Viewer",
+  "description": "Inspect jstat -gcutil, -gccause, -gc, -gccapacity and -class dumps offline. Surface Full GC spikes, Old Gen saturation, Metaspace pressure and pause deltas.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-jstat-gc-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-jstat-gc-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-jstat-gc-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "java",
+    "jvm",
+    "jstat",
+    "gc",
+    "gcutil",
+    "gccause",
+    "metaspace",
+    "heap",
+    "offline",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCustomEditor:zovo-jstat.viewer",
+    "onCommand:zovoJstatGc.openWith",
+    "onCommand:zovoJstatGc.openSample",
+    "onCommand:zovoJstatGc.openWalkthrough",
+    "onCommand:zovoJstatGc.auditJstatGc",
+    "onCommand:zovoJstatGc.diffJstatGc",
+    "onCommand:zovoJstatGc.exportJstatInventory",
+    "onCommand:zovoJstatGc.zovoPro.auditJstatGc",
+    "onCommand:zovoJstatGc.zovoPro.diffJstatGc",
+    "onCommand:zovoJstatGc.zovoPro.exportJstatInventory",
+    "onCommand:zovoJstatGc.zovoTitle.auditJstatGc",
+    "onCommand:zovoJstatGc.zovoTitle.diffJstatGc",
+    "onCommand:zovoJstatGc.zovoTitle.exportJstatInventory",
+    "onCommand:zovoJstatGc.enterLicense",
+    "onCommand:zovoJstatGc.licenseStatus",
+    "onCommand:zovoJstatGc.removeLicense",
+    "onCommand:zovoJstatGc.openRate",
+    "onCommand:zovoJstatGc.openTools",
+    "onCommand:zovoJstatGc.openPro",
+    "onUri"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-jstat.viewer",
+        "displayName": "JVM jstat GC Viewer",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.jstat" },
+          { "filenamePattern": "jstat*.txt" },
+          { "filenamePattern": "jstat*.log" },
+          { "filenamePattern": "gcutil*.txt" },
+          { "filenamePattern": "gccause*.txt" }
+        ]
+      }
+    ],
+    "commands": [
+      { "command": "zovoJstatGc.openWith", "title": "Open in JVM jstat GC Viewer", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.openSample", "title": "Open Sample jstat GC Dump", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.openWalkthrough", "title": "Get Started", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.auditJstatGc", "title": "Audit jstat GC report (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.diffJstatGc", "title": "Compare two jstat GC dumps (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.exportJstatInventory", "title": "Export jstat GC inventory (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoPro.auditJstatGc", "title": "Audit jstat GC report (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoPro.diffJstatGc", "title": "Compare two jstat GC dumps (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoPro.exportJstatInventory", "title": "Export jstat GC inventory (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoTitle.auditJstatGc", "title": "Audit jstat GC report (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoTitle.diffJstatGc", "title": "Compare two jstat GC dumps (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.zovoTitle.exportJstatInventory", "title": "Export jstat GC inventory (Pro, 1 free try)", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.enterLicense", "title": "Enter Zovo Pro License Key", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.licenseStatus", "title": "Zovo Pro License Status", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.removeLicense", "title": "Remove Zovo Pro License Key", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.openRate", "title": "Rate JVM jstat GC Viewer", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.openTools", "title": "More Free Tools by Zovo", "category": "JVM jstat GC Viewer" },
+      { "command": "zovoJstatGc.openPro", "title": "Zovo Pro", "category": "JVM jstat GC Viewer" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "zovoJstatGc.zovoTitle.auditJstatGc", "when": "activeCustomEditorId == 'zovo-jstat.viewer' && config.zovoJstatGc.showProTools", "group": "zovoPro@1" },
+        { "command": "zovoJstatGc.zovoTitle.diffJstatGc", "when": "activeCustomEditorId == 'zovo-jstat.viewer' && config.zovoJstatGc.showProTools", "group": "zovoPro@2" },
+        { "command": "zovoJstatGc.zovoTitle.exportJstatInventory", "when": "activeCustomEditorId == 'zovo-jstat.viewer' && config.zovoJstatGc.showProTools", "group": "zovoPro@3" }
+      ],
+      "explorer/context": [
+        { "command": "zovoJstatGc.openWith", "when": "resourceFilename =~ /(\\.jstat$|^(jstat|gcutil|gccause).*\\.(txt|log)$)/i && !explorerResourceIsFolder", "group": "navigation@9" },
+        { "command": "zovoJstatGc.zovoPro.auditJstatGc", "when": "resourceFilename =~ /(\\.jstat$|^(jstat|gcutil|gccause).*\\.(txt|log)$)/i && !explorerResourceIsFolder && config.zovoJstatGc.showProTools", "group": "zovoPro@1" },
+        { "command": "zovoJstatGc.zovoPro.diffJstatGc", "when": "resourceFilename =~ /(\\.jstat$|^(jstat|gcutil|gccause).*\\.(txt|log)$)/i && !explorerResourceIsFolder && config.zovoJstatGc.showProTools", "group": "zovoPro@2" },
+        { "command": "zovoJstatGc.zovoPro.exportJstatInventory", "when": "resourceFilename =~ /(\\.jstat$|^(jstat|gcutil|gccause).*\\.(txt|log)$)/i && !explorerResourceIsFolder && config.zovoJstatGc.showProTools", "group": "zovoPro@3" }
+      ],
+      "commandPalette": [
+        { "command": "zovoJstatGc.auditJstatGc", "when": "config.zovoJstatGc.showProTools" },
+        { "command": "zovoJstatGc.diffJstatGc", "when": "config.zovoJstatGc.showProTools" },
+        { "command": "zovoJstatGc.exportJstatInventory", "when": "config.zovoJstatGc.showProTools" },
+        { "command": "zovoJstatGc.zovoPro.auditJstatGc", "when": "false" },
+        { "command": "zovoJstatGc.zovoPro.diffJstatGc", "when": "false" },
+        { "command": "zovoJstatGc.zovoPro.exportJstatInventory", "when": "false" },
+        { "command": "zovoJstatGc.zovoTitle.auditJstatGc", "when": "false" },
+        { "command": "zovoJstatGc.zovoTitle.diffJstatGc", "when": "false" },
+        { "command": "zovoJstatGc.zovoTitle.exportJstatInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "JVM jstat GC Viewer",
+      "properties": {
+        "zovoJstatGc.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "jstat GC dumps up to this size open in JVM jstat GC Viewer."
+        },
+        "zovoJstatGc.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed jstat samples, cause rollups and findings shown on one page."
+        },
+        "zovoJstatGc.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (jstat GC audit, dump diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoJstatGc.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 jstat dumps open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoJstatGc.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.jstat.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoJstatGc.start",
+        "title": "Get started with JVM jstat GC Viewer",
+        "description": "Inspect jstat -gcutil, -gccause, -gc and -class outputs offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a jstat GC dump",
+            "description": "Click any *.jstat, jstat*.txt or gcutil*.txt file in the Explorer, or run Open in JVM jstat GC Viewer on any saved jstat output.\n[Open the sample jstat GC dump](command:zovoJstatGc.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A jstat GC dump open in the viewer showing Full GC spikes, Old Gen saturation, Metaspace pressure and pause deltas."
+            },
+            "completionEvents": [
+              "onCommand:zovoJstatGc.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
